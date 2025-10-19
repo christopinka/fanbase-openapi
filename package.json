@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "test",
-    "build": "tsc"
+    "build": "tsc",
+    "openapi:examples": "node scripts/add_openapi_examples.js"
   },
   "bin": {
     "db2openapi": "./bin/index.js"

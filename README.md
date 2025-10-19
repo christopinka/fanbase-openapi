@@ -10,12 +10,6 @@ There are [several DB to API projects](https://github.com/dbohdan/automatic-api)
 
 This project uses [Sequelize](https://sequelize.org/) under the hood, which supports
 
-- PostgreSQL
-- MariaDB
-- MySQL
-- MSSQL
-- SQLite
-- Oracle
 
 ## Local Installation
 
@@ -24,12 +18,69 @@ npm run build
 npm install -g
 ```
 
+## Testing the devcontainer MySQL
+
+If you used the included devcontainer configuration, a MySQL service is available for development and testing. The devcontainer uses `.devcontainer/docker-compose.yml` and initializes SQL from `.devcontainer/db/init`.
+
+Quick test steps (local or Codespaces):
+
+1. Start the services locally (Codespaces will start them automatically when rebuilding the container):
+
+```bash
+docker compose -f .devcontainer/docker-compose.yml up --build -d
+```
+
+2. Verify the MySQL service is running:
+
+```bash
+docker compose -f .devcontainer/docker-compose.yml ps
+```
+
+3. Check the MySQL logs for initialization messages:
+
+```bash
+docker compose -f .devcontainer/docker-compose.yml logs -f db
+```
+
+4. Run a quick query to verify connectivity:
+
+```bash
+docker compose -f .devcontainer/docker-compose.yml exec db \
+  mysql -uappuser -papppassword sampledb -e "SELECT NOW();"
+```
+
+5. Or connect from your host (if 3306 is forwarded):
+
+```bash
+mysql -h 127.0.0.1 -P 3306 -u appuser -p sampledb
+# password: apppassword
+```
+
+If you need to re-run the initialization scripts, remove the named volume used by the compose file (this will delete DB contents):
+
+```bash
+docker compose -f .devcontainer/docker-compose.yml down
+docker volume rm db2openapi_db_data
+docker compose -f .devcontainer/docker-compose.yml up -d
+```
+
+
 ## Usage
 
 Invoke using the `db2openapi` command. Here's an example connecting to a Supabase Postgres Database:
 
 ```bash
 db2openapi -t postgres -h aws-0-us-west-1.pooler.supabase.com -p 5432 -u postgres.ndizqitliqszxibppdxg -P <YOUR_DB_PASSWORD> -d postgres
+```
+
+Example connecting to the MySQL devcontainer (URI and flags):
+
+```bash
+# URI form
+db2openapi -t mysql -h localhost -p 3306 -u appuser -P apppassword -d sampledb
+
+# or using a MySQL connection URI
+db2openapi -t mysql -u "mysql://appuser:apppassword@localhost:3306/sampledb"
 ```
 
 | Option               | Required | Description                                                 |

@@ -1,0 +1,11 @@
+{
+  "name": "Node.js Codespace with MySQL",
+  "dockerComposeFile": [ "docker-compose.yml" ],
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/db2openapi",
+  "shutdownAction": "none",
+  "forwardPorts": [3306, 4010],
+  "runServices": [ "db" ],
+  "postCreateCommand": "node -v || true",
+  "remoteUser": "vscode"
+}
